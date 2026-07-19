@@ -1,0 +1,6 @@
+{
+  "name": "Portal Layanan Pendidikan Kecamatan Lalan",
+  "description": "Portal pusat layanan pendidikan Dinas Dikbud Kecamatan Lalan, pusat data guru, pengumuman operasional, instrumen SI PAWAS, dan pelaporan bulanan PAUD, SD, dan SMP.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
