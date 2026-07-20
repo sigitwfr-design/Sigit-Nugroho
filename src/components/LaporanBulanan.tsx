@@ -1377,6 +1377,18 @@ export default function LaporanBulanan({
         let rekapTeachersIzin = 0;
         let rekapTeachersAlpa = 0;
 
+        let rekapKepalaSekolahCount = 0;
+        let rekapKepalaSekolahL = 0;
+        let rekapKepalaSekolahP = 0;
+
+        let rekapGuruCount = 0;
+        let rekapGuruL = 0;
+        let rekapGuruP = 0;
+
+        let rekapStaffCount = 0;
+        let rekapStaffL = 0;
+        let rekapStaffP = 0;
+
         rekapFilteredReports.forEach(r => {
           const list = r.teacherReports && r.teacherReports.length > 0 ? r.teacherReports : getFallbackTeacherReports(r.schoolName);
           list.forEach(t => {
@@ -1393,6 +1405,35 @@ export default function LaporanBulanan({
               rekapTeachersPPPK++;
             } else {
               rekapTeachersHonor++;
+            }
+
+            const jabLower = (t.jabatan || '').toLowerCase();
+            const isKepala = jabLower.includes('kepala') || jabLower.includes('kepsek') || jabLower === 'ks';
+            const isStaff = jabLower.includes('operator') || 
+                            jabLower.includes('administrasi') || 
+                            jabLower.includes('penjaga') || 
+                            jabLower.includes('tu') || 
+                            jabLower.includes('perpustakaan') || 
+                            jabLower.includes('laboratorium') || 
+                            jabLower.includes('staff') || 
+                            jabLower.includes('pegawai') || 
+                            jabLower.includes('tenaga kependidikan') || 
+                            jabLower.includes('ptt') || 
+                            jabLower.includes('kebersihan') || 
+                            jabLower.includes('pesuruh');
+
+            if (isKepala) {
+              rekapKepalaSekolahCount++;
+              if (gender === 'L') rekapKepalaSekolahL++;
+              else rekapKepalaSekolahP++;
+            } else if (isStaff) {
+              rekapStaffCount++;
+              if (gender === 'L') rekapStaffL++;
+              else rekapStaffP++;
+            } else {
+              rekapGuruCount++;
+              if (gender === 'L') rekapGuruL++;
+              else rekapGuruP++;
             }
 
             if (t.absensi) {
